@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=block">
+<style>
+  /* One palette for every visual on the profile */
+  :root {
+    --bg: #0d1117; --bar: #161b22; --line: #30363d;
+    --text: #e6edf3; --muted: #8b949e;
+    --green: #4ade80; --blue: #79c0ff; --purple: #a371f7;
+  }
+  html, body { margin: 0; background: transparent; }
+  body { padding: 4px; }
+  #win { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .bar { height: 34px; background: var(--bar); border-bottom: 1px solid var(--line); position: relative;
+         font: 500 12px 'JetBrains Mono', monospace; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .dots { position: absolute; left: 14px; top: 11px; display: flex; gap: 8px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .bar .tag { position: absolute; right: 14px; color: var(--green); }
+  #stage { position: relative; overflow: hidden; background: var(--bg); }
+  .panel { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text); }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .grot { font-family: 'Space Grotesk', sans-serif; }
+  .output { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+</style>
+<script src="cui.js"></script>
+<script src="banner.js"></script>
+</head>
+<body>
+<div id="win">
+  <div class="bar"><span class="dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span>
+    <span id="title"></span><span class="tag" id="tag"></span></div>
+  <div id="stage"></div>
+</div>
+<script>
+const C = { text: '#e6edf3', muted: '#8b949e', green: '#4ade80', blue: '#79c0ff', purple: '#a371f7', bg: '#0d1117' };
+const SPADE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#f0f6fc" d="M50 4 C46 12 10 38 10 61 C10 78 29 86 43 75 C41 85 37 91 30 96 L70 96 C63 91 59 85 57 75 C71 86 90 78 90 61 C90 38 54 12 50 4 Z"/></svg>`;
+// House elevation with door and window openings: "floor plan to 3D building"
+const HOUSE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="#79c0ff">
+  <path fill-rule="evenodd" d="M10 46 L60 8 L110 46 L100 46 L100 96 L20 96 L20 46 Z
+    M52 92 L52 70 L68 70 L68 92 Z M30 56 L44 56 L44 68 L30 68 Z M76 56 L90 56 L90 68 L76 68 Z"/>
+  <rect x="82" y="14" width="10" height="20"/></svg>`;
+// Open book: a knowledge assistant that answers from source texts
+const BOOK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="#a371f7">
+  <path d="M8 22 Q34 12 57 22 L57 90 Q34 80 8 88 Z"/>
+  <path d="M63 22 Q86 12 112 22 L112 88 Q86 80 63 90 Z"/></svg>`;
+const svgUrl = (s) => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
+
+function stage(w, h, title, tag = '') {
+  document.getElementById('title').textContent = title;
+  document.getElementById('tag').textContent = tag;
+  const el = document.getElementById('stage');
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  return el;
+}
+function canvas(parent) {
+  const c = document.createElement('canvas'); c.className = 'output'; parent.appendChild(c); return c;
+}
+function hiddenSource() {
+  const c = document.createElement('canvas'); c.style.display = 'none'; return c;
+}
+
+const SCENES = {
+  // ASCII name sweeps into the roles, then back. 9 s loop, ends where it starts.
+  header() {
+    const el = stage(900, 250, 'fahaam@github: ~');
+    const a = document.createElement('div'); a.className = 'panel';
+    a.innerHTML = `<pre class="mono" style="margin:0;font-size:12.5px;line-height:1.0;font-weight:500;color:${C.text}"></pre>
+      <div class="mono" style="margin-top:20px;font-size:15px;color:${C.green}">$ whoami &nbsp;&gt;&gt; software engineer: full stack, AI and XR</div>`;
+    a.querySelector('pre').textContent = window.BANNER;
+    const b = document.createElement('div'); b.className = 'panel';
+    b.innerHTML = `<div class="grot" style="font-size:40px;font-weight:700;letter-spacing:-.5px">
+        Full Stack&nbsp; /&nbsp; AI &amp; LLMs&nbsp; /&nbsp; Unity &amp; XR</div>
+      <div class="mono" style="margin-top:14px;font-size:15px;color:${C.blue}">10+ client projects since 2021 &nbsp;|&nbsp; live multiplayer game on Google Play</div>`;
+    b.style.visibility = 'hidden';
+    const sa = hiddenSource(), sb = hiddenSource();
+    el.append(sa, sb, a, b);
+    const inst = CUI.createAsciiSweep(
+      { slots: [{ source: sa, content: a }, { source: sb, content: b }], output: canvas(el) },
+      { duration: 2.2, scale: 2, glow: 2.2, color: C.green, aberration: 4 });
+    window.__ready = () => { b.style.visibility = ''; inst.capture(); };
+    return { duration: 9, at: [[0.8, () => inst.sweep(1)], [5.2, () => inst.sweep(0, { angle: 180 })]] };
+  },
+
+  spade() {
+    const el = stage(430, 280, 'rungg-royale', '● live');
+    CUI.createAsciiObject({ canvas: canvas(el) }, {
+      src: svgUrl(SPADE), cellSize: 7, color: C.text, highlight: C.green,
+      background: C.bg, exposure: 1.4, scale: 2.5, autoRotate: true, autoRotateSpeed: 6.75,
+      floatIntensity: 0, rotationIntensity: 0, orbit: false,
+    });
+    return { duration: 5, at: [] };
+  },
+
+  blueprint() {
+    const el = stage(430, 280, 'blueprint-to-life', '● live');
+    CUI.createWireframeObject({ canvas: canvas(el) }, {
+      src: svgUrl(HOUSE), lineColor: C.blue, nodeColor: C.green, glow: 0.9,
+      background: C.bg, scale: 2.3, autoRotate: true, autoRotateSpeed: 6.75,
+      floatIntensity: 0, rotationIntensity: 0, orbit: false, depth: 0.35,
+    });
+    return { duration: 9, at: [] };
+  },
+
+  onemuslim() {
+    const el = stage(430, 280, 'onemuslim-ai', 'RAG');
+    CUI.createWireframeObject({ canvas: canvas(el) }, {
+      src: svgUrl(BOOK), lineColor: C.purple, nodeColor: C.green, glow: 0.9,
+      background: C.bg, scale: 2.3, autoRotate: true, autoRotateSpeed: 6.75,
+      floatIntensity: 0, rotationIntensity: 0, orbit: false, depth: 0.12,
+    });
+    return { duration: 9, at: [] };
+  },
+
+  // Real gameplay screenshot from the stroke-rehab-vr repo, in the shared frame.
+  vr() {
+    const el = stage(430, 280, 'stroke-rehab-vr', 'Quest APK');
+    el.innerHTML = '<img src="vr.png" style="width:100%;height:100%;object-fit:cover;display:block">';
+    return { duration: 0.25, at: [] };
+  },
+
+  // Glyph rain over the call to action. Not periodic, so the encoder crossfades the loop.
+  footer() {
+    const el = stage(900, 160, 'contact.sh');
+    const src = hiddenSource();
+    const content = document.createElement('div');
+    content.style.cssText = `position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:${C.text}`;
+    content.innerHTML = `<div class="grot" style="font-size:42px;font-weight:700">Open to work</div>
+      <div class="mono" style="margin-top:8px;font-size:15px;color:${C.green}">SWE &nbsp;/&nbsp; Full Stack &nbsp;/&nbsp; AI &nbsp;/&nbsp; Unity &amp; XR &nbsp;|&nbsp; Islamabad or remote</div>`;
+    el.append(src, content);
+    CUI.createGlyphRain({ source: src, content, output: canvas(el) }, {
+      cell: 14, density: 0.18, speed: 0.3, stir: 0,
+      color: [0.29, 0.87, 0.5], headColor: [0.75, 1, 0.85], dim: 0.35,
+    });
+    return { duration: 7, at: [] };
+  },
+};
+
+window.__scene = SCENES[new URLSearchParams(location.search).get('s')]();
+</script>
+</body>
+</html>

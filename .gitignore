@@ -1,0 +1,7 @@
+tools/recorder/canvas-ui/
+tools/recorder/node_modules/
+tools/recorder/frames/
+tools/recorder/cui.js
+tools/recorder/banner.js
+preview.html
+preview.png
