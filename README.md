@@ -2,7 +2,8 @@
 
 <img src="assets/header.webp" alt="Terminal window: the name Fahaam Qureshi in ASCII art is swept away by a glowing band of ASCII characters to reveal Full Stack, AI and LLMs, Unity and XR" width="100%">
 
-<h3>Software engineer building AI, full stack and XR products: RAG systems with 1,200+ tests,<br>a live multiplayer game on Google Play, and 10+ client projects since 2021.</h3>
+<p><b>Software engineer building AI, full stack and XR products.</b><br>
+RAG systems with 1,200+ tests · a live multiplayer game on Google Play · 10+ client projects since 2021</p>
 
 <a href="https://fahaamqureshi.github.io"><img src="https://img.shields.io/badge/Portfolio-4ade80?style=for-the-badge&logo=githubpages&logoColor=0d1117" alt="Portfolio website"></a>
 <a href="https://www.linkedin.com/in/fahaamqureshi"><img src="https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge&logo=linkedin&logoColor=79c0ff" alt="LinkedIn"></a>
@@ -16,13 +17,11 @@
 
 ## `$ cat summary.txt`
 
-| | |
-|---|---|
-| **Roles** | Software Engineer (Full Stack, Mobile, AI) and Unity / XR Developer - Islamabad or remote |
-| **Now** | VR Officer at Blue Bricks (Blue Group of Companies), building VR tours and XR showcases for multinational clients |
-| **Track record** | 10+ client projects in Pakistan and the UK since 2021, and a live multiplayer game on Google Play |
-| **AI** | RAG with hybrid search (BM25 + dense) and reranking, evals, AI agents, custom MCP servers, LLM fine-tuning |
-| **Education** | BS Computer Games Development, Air University, Islamabad (2021 - 2026) |
+- **Roles:** Software Engineer (Full Stack, Mobile, AI) and Unity / XR Developer - Islamabad or remote
+- **Now:** VR Officer at Blue Bricks (Blue Group of Companies), building VR tours and XR showcases for multinational clients
+- **Track record:** 10+ client projects in Pakistan and the UK since 2021, and a live multiplayer game on Google Play
+- **AI:** RAG with hybrid search (BM25 + dense) and reranking, evals, AI agents, custom MCP servers, LLM fine-tuning
+- **Education:** BS Computer Games Development, Air University, Islamabad (2021 - 2026)
 
 <br>
 
@@ -32,6 +31,7 @@
 <tr>
 <td width="50%" valign="top">
 <img src="assets/onemuslim.webp" alt="An open book drawn as a glowing 3D wireframe, turning" width="100%">
+<sub><code>AI &amp; LLMs</code></sub>
 <h3>OneMuslim AI</h3>
 <p><b>Evidence-first Islamic knowledge assistant.</b><br>
 A RAG assistant that answers only from verified Qur'an, hadith and tafsir text, with exact cited quotes.
@@ -41,6 +41,7 @@ I built the ingestion pipeline, chunking, BM25 + dense retrieval with RRF and re
 </td>
 <td width="50%" valign="top">
 <img src="assets/spade.webp" alt="A spade suit symbol drawn in ASCII characters, turning in 3D" width="100%">
+<sub><code>Games &amp; XR</code></sub>
 <h3>Rungg Royale</h3>
 <p><b>Live multiplayer card game on Google Play.</b><br>
 Published through Five Lights Studio: online multiplayer, matchmaking and 5 game modes, with card logic, UI, animations and a leaderboard.
@@ -53,16 +54,18 @@ Integrated ads, in-app purchases, Google Sign-In, analytics and crash reporting.
 <tr>
 <td width="50%" valign="top">
 <img src="assets/blueprint.webp" alt="A house with door and windows drawn as a glowing 3D wireframe, turning" width="100%">
+<sub><code>Full stack &amp; web</code></sub>
 <h3>Blueprint to Life</h3>
 <p><b>Floor plan to 3D and AR, in the browser.</b><br>
 Turns a photographed plan, image or PDF into an editable 3D model you can view in browser AR.
 Image processing runs in Web Workers, with OCR and GLB export, gated by Playwright tests and corpus evals.
-Its VR sibling, ArchVerse VR, shows the building on Meta Quest.</p>
+</p>
 <p><code>JavaScript</code> <code>Three.js</code> <code>OCR</code> <code>Vercel</code></p>
 <p><a href="https://blueprint-to-life.vercel.app"><b>Try the live demo</b></a></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/fahaamqureshi/stroke-rehab-vr"><img src="assets/vr.webp" alt="Stroke Rehab VR gameplay: red and blue sabers and a directional target" width="100%"></a>
+<sub><code>Games &amp; XR</code></sub>
 <h3>Stroke Rehab VR</h3>
 <p><b>Upper-limb therapy game for Meta Quest.</b><br>
 My final year project: rhythm-based reach and strike exercises in two modes, with adjustable speed, posture, reach and target size, physics-based reach and grasp, and saved session summaries.
@@ -73,12 +76,21 @@ Released as a signed APK for Quest 2, 3 and 3S.</p>
 </tr>
 </table>
 
-**More I've built**
+**More I've built, by category**
 
-- **Raavi** - a YouTube transcription and report SaaS in production. An event-driven pipeline turns channels or links into English and Urdu transcripts and summaries, with a realtime React UI and Dockerized Cloud Run workers. `Python` `TypeScript` `React` `Vertex AI` `Firebase` `Cloud Run`
-- **Menu 360** - a 3D restaurant menu product: a Flutter admin app (17 screens from Figma), a Firebase web app and a Unity WebGL 3D menu, with Meshy AI turning dish photos into 3D models. `Flutter` `Dart` `Unity WebGL` `C#` `REST APIs`
-- **London route optimizer** - traffic-aware routing for 50+ stops, built for a client. `React` `TypeScript` `Node.js` `Google Maps`
-- **Text-humanization LLM** - fine-tuned an open-weight model and deployed it on AWS. `PyTorch` `Hugging Face` `AWS`
+<table>
+<tr><th align="left">AI &amp; LLMs</th><th align="left">Full stack &amp; web</th><th align="left">Games &amp; XR</th></tr>
+<tr>
+<td valign="top"><b>Raavi</b><br>YouTube transcription and report SaaS in production: English and Urdu transcripts and summaries, realtime React UI, Dockerized Cloud Run workers.<br><sub>Python · TypeScript · Vertex AI · Cloud Run</sub></td>
+<td valign="top"><b>Menu 360</b><br>3D restaurant menu product: Flutter admin app (17 screens from Figma), Firebase web app and Unity WebGL menu, with Meshy AI turning dish photos into 3D models.<br><sub>Flutter · Firebase · Unity WebGL</sub></td>
+<td valign="top"><b>ArchVerse VR</b><br>The VR sibling of Blueprint to Life: scans blueprints and floor plans and shows the building on Meta Quest.<br><sub>Unity · C# · Meta XR SDK</sub></td>
+</tr>
+<tr>
+<td valign="top"><b>Text-humanization LLM</b><br>Fine-tuned an open-weight model and deployed it on AWS.<br><sub>PyTorch · Hugging Face · AWS</sub></td>
+<td valign="top"><b>London route optimizer</b><br>Traffic-aware routing for 50+ stops, built for a client.<br><sub>React · TypeScript · Node.js · Google Maps</sub></td>
+<td valign="top"></td>
+</tr>
+</table>
 
 <br>
 
@@ -111,12 +123,9 @@ Released as a signed APK for Quest 2, 3 and 3S.</p>
 
 <br>
 
-## `$ git stats`
+## `$ git log --graph`
 
 <div align="center">
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=fahaamqureshi&show_icons=true&include_all_commits=true&count_private=true&bg_color=0d1117&title_color=4ade80&icon_color=79c0ff&text_color=e6edf3&border_color=30363d&border_radius=12" alt="GitHub stats">
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=fahaamqureshi&layout=compact&langs_count=8&bg_color=0d1117&title_color=4ade80&text_color=e6edf3&border_color=30363d&border_radius=12" alt="Most used languages">
 
 <img src="https://raw.githubusercontent.com/fahaamqureshi/fahaamqureshi/output/snake.svg" alt="Snake eating my contribution graph" width="100%">
 
